@@ -11,10 +11,7 @@ export function useActiveSection(ids: string[], enabled: boolean): string | null
   const idsKey = ids.join("|");
 
   useEffect(() => {
-    if (!enabled) {
-      setActiveId(null);
-      return;
-    }
+    if (!enabled) return;
 
     const sections = idsKey
       .split("|")
@@ -47,5 +44,5 @@ export function useActiveSection(ids: string[], enabled: boolean): string | null
     return () => observer.disconnect();
   }, [enabled, idsKey]);
 
-  return activeId;
+  return enabled ? activeId : null;
 }

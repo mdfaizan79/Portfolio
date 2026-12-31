@@ -112,14 +112,17 @@ export function GalleryLightbox({
             <button
               type="button"
               onClick={() => openAt(index)}
-              aria-label={`Open image ${index + 1} of ${count}: ${entry.caption}${
-                entry.src ? "" : " (screenshot pending, illustrative placeholder)"
-              }`}
               className="group block w-full rounded-[14px] text-left"
             >
-              <div className="poster relative aspect-[4/3] w-full overflow-hidden rounded-[14px] border border-border/80 transition-[border-color,box-shadow] duration-250 ease-signal group-hover:border-amber/60 group-hover:shadow-[0_18px_48px_-28px_var(--amber)]">
+              <span className="sr-only">
+                Open image {index + 1} of {count}: {entry.caption}
+                {entry.src ? "" : " — screenshot pending, illustrative placeholder"}
+              </span>
+              <div
+                aria-hidden="true"
+                className="poster relative aspect-[4/3] w-full overflow-hidden rounded-[14px] border border-border/80 transition-[border-color,box-shadow] duration-250 ease-signal group-hover:border-amber/60 group-hover:shadow-[0_18px_48px_-28px_var(--amber)]"
+              >
                 {entry.src ? (
-                  // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={entry.src}
                     alt=""
@@ -144,7 +147,10 @@ export function GalleryLightbox({
                   {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
                 </span>
               </div>
-              <span className="mt-2 flex items-start justify-between gap-2 px-1">
+              <span
+                aria-hidden="true"
+                className="mt-2 flex items-start justify-between gap-2 px-1"
+              >
                 <span className="text-[13px] leading-snug text-muted transition-colors duration-150 group-hover:text-fg">
                   {entry.caption}
                 </span>
@@ -217,7 +223,6 @@ export function GalleryLightbox({
 
               <div className="relative flex-1 overflow-hidden bg-bg">
                 {item.src ? (
-                  // eslint-disable-next-line @next/next/no-img-element
                   <img
                     key={item.id}
                     src={item.src}

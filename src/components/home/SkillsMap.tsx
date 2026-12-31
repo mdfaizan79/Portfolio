@@ -7,7 +7,6 @@ import {
   useMemo,
   useRef,
   useState,
-  type ReactNode,
 } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
@@ -319,7 +318,7 @@ export function SkillsMap({
         </p>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1.32fr_0.68fr] lg:items-start lg:gap-10">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1.32fr_0.68fr] lg:items-start lg:gap-10">
         {/* Lanes */}
         <div ref={lanesRef}>
           {lanesWithMatches.length === 0 ? (
@@ -469,7 +468,7 @@ export function SkillsMap({
                         "group flex items-center gap-3 rounded-[12px] border px-3.5 py-3 transition-[border-color,background-color,transform,opacity] duration-250 ease-signal",
                         applied
                           ? "border-amber/70 bg-amber/8 hover:-translate-y-0.5 hover:border-amber"
-                          : "border-dashed border-border/70 bg-transparent opacity-60 hover:opacity-90",
+                          : "border-dashed border-border/80 bg-transparent hover:border-control hover:bg-surface/40",
                       )}
                     >
                       <span

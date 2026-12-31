@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { projectFilterSchema, type ProjectFilterId } from "@/content/schemas";
+import { projectFilterSchema } from "@/content/schemas";
+import type { ProjectFilterId } from "@/content/projects";
 import { Hero } from "@/components/home/Hero";
 import { Experience } from "@/components/home/Experience";
 import { Projects } from "@/components/projects/Projects";

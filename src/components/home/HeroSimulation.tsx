@@ -244,11 +244,7 @@ export function HeroSimulation() {
 
   // Lazy-load the 3D turbine only on capable, non-reduced-motion visits.
   useEffect(() => {
-    if (reducedMotion) {
-      setEnable3D(false);
-      setCanvasReady(false);
-      return;
-    }
+    if (reducedMotion) return;
 
     let cancelled = false;
     let idleId: number | undefined;
@@ -369,7 +365,8 @@ export function HeroSimulation() {
     applyThrottle(next);
   }
 
-  const showCanvas = enable3D && canvasReady;
+  const show3D = enable3D && !reducedMotion;
+  const showCanvas = show3D && canvasReady;
   const initialN1 = INITIAL_THROTTLE;
   const initialEgt = egtFromN1(INITIAL_THROTTLE);
   const initialEgtPct = clamp(((initialEgt - 400) / 600) * 100, 0, 100);
@@ -400,11 +397,11 @@ export function HeroSimulation() {
             showCanvas ? "opacity-0" : "opacity-100",
           )}
         />
-        {enable3D ? (
+        {show3D ? (
           <div
             className={cn(
               "absolute inset-0 transition-opacity duration-700 ease-signal",
-              canvasReady ? "opacity-100" : "opacity-0",
+              showCanvas ? "opacity-100" : "opacity-0",
             )}
           >
             <TurbineCanvas

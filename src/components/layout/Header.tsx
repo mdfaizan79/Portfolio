@@ -7,7 +7,6 @@ import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { Menu, Search } from "lucide-react";
 import { profile } from "@/content/profile";
 import { useActiveSection } from "@/hooks/useActiveSection";
-import { EASE_SIGNAL } from "@/lib/motion";
 import { openPalette } from "@/lib/ui-events";
 import { cn } from "@/lib/utils";
 import { DownloadResume } from "./DownloadResume";
@@ -57,8 +56,15 @@ export function Header() {
   const isHome = pathname === "/";
   const [condensed, setCondensed] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuPathname, setMenuPathname] = useState(pathname);
   const reduceMotion = useReducedMotion();
   const activeSection = useActiveSection(SECTION_IDS, isHome && !menuOpen);
+
+  // Close the menu when navigation changes the route (e.g. browser back).
+  if (menuPathname !== pathname) {
+    setMenuPathname(pathname);
+    setMenuOpen(false);
+  }
 
   useEffect(() => {
     let frame = 0;
@@ -76,10 +82,6 @@ export function Header() {
       window.removeEventListener("scroll", onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [pathname]);
-
-  useEffect(() => {
-    setMenuOpen(false);
   }, [pathname]);
 
   return (
@@ -103,7 +105,7 @@ export function Header() {
             href="/"
             onClick={() => setMenuOpen(false)}
             className="flex shrink-0 items-center gap-3 rounded-[10px]"
-            aria-label="MD Faizan — home"
+            title="MD Faizan — home"
           >
             <Monogram />
             <span className="hidden flex-col leading-tight sm:flex">
@@ -146,7 +148,7 @@ export function Header() {
               type="button"
               onClick={openPalette}
               className="hidden h-11 items-center gap-2 rounded-button border border-border/80 bg-surface/50 px-3 text-sm text-muted transition-colors duration-150 ease-signal hover:border-control hover:text-fg md:inline-flex"
-              aria-label="Open command palette"
+              aria-label="Jump to… ⌘K — open command palette"
               title="Command palette (⌘K / Ctrl K)"
             >
               <Search aria-hidden="true" className="h-4 w-4" />

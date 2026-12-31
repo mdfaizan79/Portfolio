@@ -1,5 +1,6 @@
-import { ArrowUpRight, Github, Linkedin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 
 interface SocialLinksProps {
   linkedin: string | null;
@@ -13,8 +14,8 @@ interface SocialLinksProps {
  */
 export function SocialLinks({ linkedin, github, className }: SocialLinksProps) {
   const items = [
-    { label: "LinkedIn", href: linkedin, Icon: Linkedin },
-    { label: "GitHub", href: github, Icon: Github },
+    { label: "LinkedIn", href: linkedin, Icon: LinkedinIcon },
+    { label: "GitHub", href: github, Icon: GithubIcon },
   ];
 
   return (

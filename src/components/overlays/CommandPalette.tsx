@@ -39,16 +39,27 @@ const SECTION_ACTIONS = [
 type PaletteAction = () => void;
 
 export function CommandPalette() {
-  const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const reduceMotion = useReducedMotion();
   const pathname = usePathname();
   const router = useRouter();
+  const [openState, setOpenState] = useState({ open: false, pathname });
+
+  // Close when the route changes (e.g. browser back).
+  let open = openState.open;
+  if (open && openState.pathname !== pathname) {
+    setOpenState({ open: false, pathname });
+    open = false;
+  }
+
+  const close = useCallback(() => {
+    setOpenState((current) => (current.open ? { ...current, open: false } : current));
+  }, []);
 
   useScrollLock(open);
   useFocusTrap(panelRef, open, {
-    onEscape: () => setOpen(false),
+    onEscape: close,
     initialFocusRef: inputRef,
   });
 
@@ -56,25 +67,20 @@ export function CommandPalette() {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setOpen((current) => !current);
+        setOpenState((current) => ({ open: !current.open, pathname }));
       }
     };
-    const onOpenEvent = () => setOpen(true);
+    const onOpenEvent = () => setOpenState({ open: true, pathname });
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener(OPEN_PALETTE_EVENT, onOpenEvent);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener(OPEN_PALETTE_EVENT, onOpenEvent);
     };
-  }, []);
-
-  // Close when the route changes (e.g. browser back).
-  useEffect(() => {
-    setOpen(false);
   }, [pathname]);
 
   const closeThen = useCallback((action: PaletteAction) => {
-    setOpen(false);
+    setOpenState((current) => (current.open ? { ...current, open: false } : current));
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(action);
     });
@@ -127,7 +133,7 @@ export function CommandPalette() {
         >
           <div
             aria-hidden="true"
-            onClick={() => setOpen(false)}
+            onClick={() => close()}
             className="absolute inset-0 bg-[var(--scrim)] backdrop-blur-md"
           />
 
@@ -150,7 +156,7 @@ export function CommandPalette() {
               onKeyDown={(event) => {
                 if (event.key === "Escape") {
                   event.preventDefault();
-                  setOpen(false);
+                  close();
                 }
               }}
             >
@@ -223,7 +229,7 @@ export function CommandPalette() {
                     value="Switch color theme"
                     keywords={["theme", "dark", "light", "appearance"]}
                     onSelect={() => {
-                      setOpen(false);
+                      close();
                       handleTheme();
                     }}
                   >
@@ -238,7 +244,7 @@ export function CommandPalette() {
                     value="Copy email address"
                     keywords={["email", "contact", "clipboard", profile.email]}
                     onSelect={() => {
-                      setOpen(false);
+                      close();
                       handleCopyEmail();
                     }}
                   >
@@ -253,7 +259,7 @@ export function CommandPalette() {
                     value="Download resume"
                     keywords={["resume", "cv", "pdf", "download"]}
                     onSelect={() => {
-                      setOpen(false);
+                      close();
                       handleResume();
                     }}
                   >

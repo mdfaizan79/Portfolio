@@ -1,4 +1,5 @@
-import { ArrowUpRight, Github, Star } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
+import { GithubIcon } from "@/components/ui/BrandIcons";
 
 interface GithubRepo {
   id: number;
@@ -100,7 +101,7 @@ export async function GithubRepos() {
       <Shell>
         <div className="mt-4 flex flex-col items-start gap-2 rounded-[12px] border border-dashed border-border bg-bg/25 px-4 py-5">
           <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-            <Github aria-hidden="true" className="h-3.5 w-3.5" />
+            <GithubIcon className="h-3.5 w-3.5" />
             GitHub pending
           </span>
           <p className="text-sm leading-relaxed text-muted">

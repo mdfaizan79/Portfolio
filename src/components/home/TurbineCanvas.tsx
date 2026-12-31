@@ -226,9 +226,9 @@ function Turbine({
       <lineLoop geometry={r.core}>
         <lineBasicMaterial color={amber} transparent opacity={0.34} />
       </lineLoop>
-      <line geometry={geometry.shaft}>
+      <lineSegments geometry={geometry.shaft}>
         <lineBasicMaterial color={cyan} transparent opacity={0.3} />
-      </line>
+      </lineSegments>
 
       {/* rotating fan stage */}
       <group ref={rotorRef}>

@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useCallback,
   useEffect,
   useId,
   useRef,
@@ -62,18 +63,18 @@ export function ContactForm() {
     message: false,
   });
 
-  const startedAtRef = useRef<number>(Date.now());
+  const startedAtRef = useRef<number>(0);
   const fieldRefs = useRef<Partial<Record<FieldName, HTMLInputElement | HTMLTextAreaElement | null>>>({});
-  const successHeadingRef = useRef<HTMLHeadingElement>(null);
-
   // Fresh timing value whenever a new message form is shown.
   useEffect(() => {
     if (status === "idle") startedAtRef.current = Date.now();
   }, [status]);
 
-  useEffect(() => {
-    if (status === "success") successHeadingRef.current?.focus({ preventScroll: true });
-  }, [status]);
+  // The success panel mounts after the form's exit animation, so focus it
+  // with a callback ref rather than an effect keyed on `status`.
+  const focusSuccessHeading = useCallback((node: HTMLHeadingElement | null) => {
+    node?.focus({ preventScroll: true });
+  }, []);
 
   function fieldId(name: FieldName) {
     return `${uid}-${name}`;
@@ -226,7 +227,7 @@ export function ContactForm() {
               <CheckCircle2 aria-hidden="true" className="h-5 w-5" />
             </span>
             <h4
-              ref={successHeadingRef}
+              ref={focusSuccessHeading}
               tabIndex={-1}
               className="mt-4 font-display text-xl font-semibold tracking-tight outline-none"
             >

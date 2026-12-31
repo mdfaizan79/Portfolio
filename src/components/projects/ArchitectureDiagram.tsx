@@ -156,7 +156,7 @@ export function ArchitectureDiagram({ architecture, quality }: ArchitectureDiagr
         ) : null}
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="mt-4 grid items-start gap-4 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="panel p-5 sm:p-6">
           <h3 className="font-display text-[17px] font-semibold tracking-tight">
             Connections

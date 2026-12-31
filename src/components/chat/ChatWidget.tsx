@@ -184,19 +184,15 @@ export function ChatWidget() {
           controller.signal.aborted ||
           (caught instanceof DOMException && caught.name === "AbortError");
         if (aborted) {
-          if (full.trim().length === 0) {
-            setMessages((current) =>
-              current.filter((item) => item.id !== assistantId),
-            );
-          } else {
-            setMessages((current) =>
-              current.map((item) =>
-                item.id === assistantId
-                  ? { ...item, content: full, state: "stopped" }
-                  : item,
-              ),
-            );
-          }
+          // Keep the partial answer (or an empty stopped placeholder) so the
+          // visitor can see what happened and retry the question.
+          setMessages((current) =>
+            current.map((item) =>
+              item.id === assistantId
+                ? { ...item, content: full, state: "stopped" }
+                : item,
+            ),
+          );
         } else {
           setMessages((current) => current.filter((item) => item.id !== assistantId));
           setError(
@@ -408,7 +404,7 @@ export function ChatWidget() {
                         <p className="whitespace-pre-wrap break-words text-[13.5px] leading-relaxed text-fg">
                           {message.content}
                         </p>
-                      ) : (
+                      ) : message.state === "streaming" ? (
                         <span
                           className="flex items-center gap-1.5 py-0.5 text-[13px] text-muted"
                           role="status"
@@ -416,7 +412,7 @@ export function ChatWidget() {
                           <span className="spinner h-3.5 w-3.5" aria-hidden="true" />
                           Thinking…
                         </span>
-                      )}
+                      ) : null}
                       {message.state === "streaming" && message.content ? (
                         <span
                           aria-hidden="true"
@@ -424,7 +420,12 @@ export function ChatWidget() {
                         />
                       ) : null}
                       {message.state === "stopped" ? (
-                        <p className="mt-2 border-t border-border/60 pt-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                        <p
+                          className={cn(
+                            "font-mono text-[10px] uppercase tracking-[0.12em] text-muted",
+                            message.content && "mt-2 border-t border-border/60 pt-1.5",
+                          )}
+                        >
                           Stopped by you
                         </p>
                       ) : null}

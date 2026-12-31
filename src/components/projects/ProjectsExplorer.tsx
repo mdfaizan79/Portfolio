@@ -44,8 +44,15 @@ function syncFilterToUrl(filter: ProjectFilterId): void {
 
 export function ProjectsExplorer({ projects, initialFilter }: ProjectsExplorerProps) {
   const [filter, setFilter] = useState<ProjectFilterId>(initialFilter);
+  const [propFilter, setPropFilter] = useState<ProjectFilterId>(initialFilter);
   const reduceMotion = useReducedMotion();
   const countRef = useRef<HTMLParagraphElement>(null);
+
+  // If the server-rendered prop changes (e.g. navigation), adopt it.
+  if (propFilter !== initialFilter) {
+    setPropFilter(initialFilter);
+    setFilter(initialFilter);
+  }
 
   const filtered = useMemo(
     () => projects.filter((project) => matchesFilter(project, filter)),
@@ -76,11 +83,6 @@ export function ProjectsExplorer({ projects, initialFilter }: ProjectsExplorerPr
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, [applyFilter]);
-
-  // If the server-rendered prop changes (e.g. navigation), adopt it.
-  useEffect(() => {
-    setFilter(initialFilter);
-  }, [initialFilter]);
 
   return (
     <div>
@@ -126,7 +128,7 @@ export function ProjectsExplorer({ projects, initialFilter }: ProjectsExplorerPr
                   <span
                     className={cn(
                       "relative z-10 font-mono text-[10px] tabular",
-                      active ? "text-on-amber/75" : "text-muted/80",
+                      active ? "text-on-amber" : "text-muted",
                     )}
                   >
                     {String(count).padStart(2, "0")}
@@ -174,19 +176,23 @@ export function ProjectsExplorer({ projects, initialFilter }: ProjectsExplorerPr
                     <Link
                       href={`/projects/${project.slug}`}
                       className="group block rounded-[16px]"
-                      aria-label={`Read the ${project.name} case study`}
                     >
-                      <ViewTransition
-                        name={`project-visual-${project.slug}`}
-                        share="morph"
-                        default="none"
-                      >
-                        <ProjectTilt>
-                          <div className="overflow-hidden rounded-[16px] border border-transparent transition-[border-color,box-shadow] duration-250 ease-signal group-hover:border-amber/50 group-hover:shadow-[0_22px_60px_-30px_var(--amber)] group-focus-visible:border-amber">
-                            <ProjectVisual project={project} variant="card" className="border-0" />
-                          </div>
-                        </ProjectTilt>
-                      </ViewTransition>
+                      <span className="sr-only">
+                        Read the {project.name} case study
+                      </span>
+                      <div aria-hidden="true">
+                        <ViewTransition
+                          name={`project-visual-${project.slug}`}
+                          share="morph"
+                          default="none"
+                        >
+                          <ProjectTilt>
+                            <div className="overflow-hidden rounded-[16px] border border-transparent transition-[border-color,box-shadow] duration-250 ease-signal group-hover:border-amber/50 group-hover:shadow-[0_22px_60px_-30px_var(--amber)] group-focus-visible:border-amber">
+                              <ProjectVisual project={project} variant="card" className="border-0" />
+                            </div>
+                          </ProjectTilt>
+                        </ViewTransition>
+                      </div>
                     </Link>
                   </div>
 
