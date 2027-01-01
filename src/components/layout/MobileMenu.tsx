@@ -148,7 +148,7 @@ export function MobileMenu({ open, onClose, activeSection }: MobileMenuProps) {
                 <DownloadResume resumeUrl={profile.resumeUrl} className="w-full" />
                 <a
                   href={`mailto:${profile.email}`}
-                  className="link-underline inline-flex items-center gap-2 self-start text-sm text-muted"
+                  className="link-underline inline-flex min-h-11 items-center gap-2 self-start text-sm text-muted"
                 >
                   <Mail aria-hidden="true" className="h-4 w-4" />
                   {profile.email}

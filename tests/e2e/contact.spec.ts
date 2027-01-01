@@ -104,14 +104,14 @@ test.describe("Contact form UI", () => {
   test("submits trimmed values with timing metadata, shows the sending state, and resets from success", async ({
     page,
   }) => {
-    let payload: Record<string, unknown> | null = null;
+    const captured: { payload?: Record<string, unknown> } = {};
     let releaseResponse!: () => void;
     const responseGate = new Promise<void>((resolve) => {
       releaseResponse = resolve;
     });
 
     await page.route("**/api/contact", async (route) => {
-      payload = route.request().postDataJSON();
+      captured.payload = route.request().postDataJSON();
       await responseGate;
       await route.fulfill({
         status: 200,
@@ -156,16 +156,17 @@ test.describe("Contact form UI", () => {
     ).toBeVisible();
     await expect(section.locator("form")).toHaveCount(0);
 
-    expect(payload).toMatchObject({
+    expect(captured.payload).toMatchObject({
       name: "Test Person",
       email: "test@example.com",
       subject: "Hello there",
       message: "This is a test message body for the contact form.",
       company: "",
     });
-    expect(typeof payload?.startedAt).toBe("number");
-    expect(payload!.startedAt as number).toBeGreaterThan(0);
-    expect(payload!.startedAt as number).toBeLessThanOrEqual(Date.now());
+    const startedAt = captured.payload?.startedAt;
+    expect(typeof startedAt).toBe("number");
+    expect(startedAt as number).toBeGreaterThan(0);
+    expect(startedAt as number).toBeLessThanOrEqual(Date.now());
 
     await section.getByRole("button", { name: "Send another message" }).click();
     await expect(section.getByRole("button", { name: "Send message" })).toBeVisible();

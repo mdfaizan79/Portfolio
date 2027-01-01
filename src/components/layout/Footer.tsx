@@ -36,7 +36,7 @@ export function Footer() {
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
               <a
                 href={`mailto:${profile.email}`}
-                className="link-underline inline-flex items-center gap-2 text-sm"
+                className="link-underline inline-flex min-h-11 items-center gap-2 text-sm"
               >
                 <Mail aria-hidden="true" className="h-4 w-4 text-muted" />
                 {profile.email}
@@ -51,7 +51,7 @@ export function Footer() {
                 <li key={link.id}>
                   <SectionLink
                     sectionId={link.id}
-                    className="inline-flex min-h-9 items-center text-sm text-muted transition-colors duration-150 ease-signal hover:text-amber"
+                    className="inline-flex min-h-11 min-w-11 items-center text-sm text-muted transition-colors duration-150 ease-signal hover:text-amber"
                   >
                     {link.label}
                   </SectionLink>
@@ -70,7 +70,7 @@ export function Footer() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="link-underline inline-flex items-center gap-1.5"
+                      className="link-underline inline-flex min-h-11 items-center gap-1.5"
                     >
                       {social.label}
                       <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -90,7 +90,7 @@ export function Footer() {
                 {profile.resumeUrl ? (
                   <a
                     href={profile.resumeUrl}
-                    className="link-underline"
+                    className="link-underline inline-flex min-h-11 items-center"
                     download={/^https?:\/\//i.test(profile.resumeUrl) ? undefined : ""}
                   >
                     Resume PDF

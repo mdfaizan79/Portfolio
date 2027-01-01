@@ -95,7 +95,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <nav aria-label="Breadcrumb" className="mb-7">
               <ol className="flex flex-wrap items-center gap-1.5 text-[12.5px] text-muted">
                 <li>
-                  <Link href="/" className="link-underline inline-flex min-h-9 items-center">
+                  <Link href="/" className="link-underline inline-flex min-h-11 min-w-11 items-center justify-center">
                     Home
                   </Link>
                 </li>
@@ -105,7 +105,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <li>
                   <SectionLink
                     sectionId="projects"
-                    className="link-underline inline-flex min-h-9 items-center"
+                    className="link-underline inline-flex min-h-11 min-w-11 items-center justify-center"
                   >
                     Projects
                   </SectionLink>
@@ -113,7 +113,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <li aria-hidden="true">
                   <ChevronRight className="h-3.5 w-3.5" />
                 </li>
-                <li aria-current="page" className="inline-flex min-h-9 items-center text-fg">
+                <li aria-current="page" className="inline-flex min-h-11 items-center text-fg">
                   {project.name}
                 </li>
               </ol>

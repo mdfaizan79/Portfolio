@@ -220,6 +220,9 @@ export function ChatWidget() {
       setMessages((current) => [...current, userMessage]);
       setInput("");
       setError(null);
+      // Keep keyboard focus in the composer after a suggestion button is used
+      // (the suggestion list unmounts once the conversation starts).
+      inputRef.current?.focus({ preventScroll: true });
       void runCompletion([...history, { role: "user", content: question }]);
     },
     [nextId, runCompletion],

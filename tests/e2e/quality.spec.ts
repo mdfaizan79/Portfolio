@@ -257,7 +257,10 @@ test.describe("Touch targets", () => {
       "skill destination link",
     );
     await expectTargetSize(
-      page.locator("#contact form input:visible, #contact form textarea:visible"),
+      // Exclude the visually hidden honeypot field; it is not a user control.
+      page.locator(
+        '#contact form input:not([name="company"]):visible, #contact form textarea:visible',
+      ),
       "contact field",
     );
     await expectTargetSize(

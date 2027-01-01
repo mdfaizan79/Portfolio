@@ -301,7 +301,7 @@ export function SkillsMap({
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear skill search"
-              className="absolute right-1 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[8px] text-muted transition-colors duration-150 hover:text-fg"
+              className="absolute right-0.5 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[8px] text-muted transition-colors duration-150 hover:text-fg"
             >
               <X aria-hidden="true" className="h-4 w-4" />
             </button>

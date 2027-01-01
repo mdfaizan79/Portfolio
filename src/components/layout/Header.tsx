@@ -104,7 +104,7 @@ export function Header() {
           <Link
             href="/"
             onClick={() => setMenuOpen(false)}
-            className="flex shrink-0 items-center gap-3 rounded-[10px]"
+            className="flex min-h-11 min-w-11 shrink-0 items-center gap-3 rounded-[10px]"
             title="MD Faizan — home"
           >
             <Monogram />
