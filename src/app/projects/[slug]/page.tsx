@@ -107,7 +107,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     sectionId="projects"
                     className="link-underline inline-flex min-h-11 min-w-11 items-center justify-center"
                   >
-                    Projects
+                    
                   </SectionLink>
                 </li>
                 <li aria-hidden="true">
